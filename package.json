@@ -1,0 +1,22 @@
+{
+  "name": "comp-3612-a3",
+  "version": "1.0.0",
+  "description": "JSON response server",
+  "homepage": "https://github.com/TyW04/COMP-3612-A3#readme",
+  "bugs": {
+    "url": "https://github.com/TyW04/COMP-3612-A3/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TyW04/COMP-3612-A3.git"
+  },
+  "author": "Ty Wagner",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
