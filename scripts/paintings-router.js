@@ -61,8 +61,8 @@ function getPaintingsByTitleText(app) {
 }
 
 function getPaintingsByColour(app) {
-    app.get("/api/painting/color/:name", (req, resp) => {
-        const color = req.params.name.toLowerCase();
+    app.get("/api/painting/color/:hex", (req, resp) => {
+        const color = req.params.hex.toLowerCase();
         const matchingPaintings = paintings.filter( painting => {
             // get the dominant colours array
             const paintingColours = painting.details.annotation.dominantColors;
@@ -72,10 +72,10 @@ function getPaintingsByColour(app) {
                 return paintingColour.web.toLowerCase() === color;
             })
             
-            return matchingColours !== undefined;
+            return matchingColours !== false;
 
         });
-        responder.sendResponse(resp, matchingPaintings, `colour searched for: ${colour}`);
+        responder.sendResponse(resp, matchingPaintings, `colour searched for: ${color}`);
     })
 }
 

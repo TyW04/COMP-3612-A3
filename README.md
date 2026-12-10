@@ -23,8 +23,11 @@ Built using `Node.JS` and `Express`.
 
 # Testing
 
-- [/api/paintings]()
-- [/api/painting/54]()
-- [/api/painting/title/he]()
-- [/api/artists/canada]()
-- [/api/galleries]()
+- [/api/paintings](https://comp-3612-a3.vercel.app/api/paintings)
+- [/api/painting/54](https://comp-3612-a3.vercel.app/api/painting/54)
+- [/api/painting/title/sand](https://comp-3612-a3.vercel.app/api/painting/title/sand)
+- [/api/painting/color/#131214](https://comp-3612-a3.vercel.app/api/painting/color/#131214)
+- [/api/artists/canada](https://comp-3612-a3.vercel.app/api/artists/canada)
+- [/api/artists/Italy](https://comp-3612-a3.vercel.app/api/artists/Italy)
+- [/api/galleries](https://comp-3612-a3.vercel.app/api/galleries)
+- [/api/galleries](https://comp-3612-a3.vercel.app/api/galleries/Austria)
