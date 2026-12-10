@@ -25,13 +25,11 @@ paintingsRouter.getPaintingsByYearRange(app);
 paintingsRouter.getPaintingsByTitleText(app);
 paintingsRouter.getPaintingsByColour(app);
 
-// setup web API server port
-let port = 8080;
+// setup web API server port | use env port or 8080 
+let port = process.env.PORT || 8080;
 app.listen(port, () => {
     console.log(`Server running at port=${port}`);
 })
 
 // required to work on Vercel
-module.exports = {
-    app
-};
+module.exports = app;
