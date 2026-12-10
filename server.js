@@ -30,3 +30,8 @@ let port = 8080;
 app.listen(port, () => {
     console.log(`Server running at port=${port}`);
 })
+
+// required to work on Vercel
+module.exports = {
+    app
+};
