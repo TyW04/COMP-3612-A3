@@ -60,24 +60,16 @@ function getPaintingsByTitleText(app) {
     });
 }
 
-/**
- * The project spec says this must take a hex value in the api route
- * "Returns JSON for the paintings that have a color that matches the provided hex value."
- * But right after that it mentions the "name" property. I went with the first instruction
- * here. If that is not correct then the fix would be to change the matching colours return to:
- *      return paintinColour.name.toLowerCase() === color
- * AND remove the .replace("#", "") on color
- */
 function getPaintingsByColour(app) {
-    app.get("/api/painting/color/:hex", (req, resp) => {
-        const color = req.params.hex.toLowerCase().replace("#", "");
+    app.get("/api/painting/color/:name", (req, resp) => {
+        const color = req.params.name.toLowerCase();
         const matchingPaintings = paintings.filter( painting => {
             // get the dominant colours array
             const paintingColours = painting.details.annotation.dominantColors;
 
             // find the matching colours and return the array of paintings w/ matching colours
             const matchingColours = paintingColours.some( paintingColour => {
-                return paintingColour.web.toLowerCase().replace("#", "") === color;
+                return paintingColour.name.toLowerCase() === color;
             })
             
             return matchingColours !== false;
