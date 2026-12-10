@@ -62,14 +62,14 @@ function getPaintingsByTitleText(app) {
 
 function getPaintingsByColour(app) {
     app.get("/api/painting/color/:hex", (req, resp) => {
-        const color = req.params.hex.toLowerCase();
+        const color = req.params.hex.toLowerCase().replace("#", "");
         const matchingPaintings = paintings.filter( painting => {
             // get the dominant colours array
             const paintingColours = painting.details.annotation.dominantColors;
 
             // find the matching colours and return the array of paintings w/ matching colours
             const matchingColours = paintingColours.some( paintingColour => {
-                return paintingColour.web.toLowerCase() === color;
+                return paintingColour.web.toLowerCase().replace("#", "") === color;
             })
             
             return matchingColours !== false;
